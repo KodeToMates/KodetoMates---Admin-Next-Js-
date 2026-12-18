@@ -2,7 +2,7 @@
   "name": "KodeToMates Admin Portal",
   "short_name": "KTM Admin",
   "description": "Manage applications, CRM leads, blogs, and Identity Entitlements.",
-  "start_url": "/login",
+  "start_url": "/admin/applications",
   "scope": "/",
   "orientation": "portrait",
   "display": "standalone",

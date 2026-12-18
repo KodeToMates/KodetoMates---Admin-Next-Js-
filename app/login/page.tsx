@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { API_ENDPOINTS } from "@/lib/apiConfig";
@@ -42,6 +42,25 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    try {
+      const payloadBase64 = token.split(".")[1];
+      if (!payloadBase64) return;
+      const base64 = payloadBase64.replace(/-/g, "+").replace(/_/g, "/");
+      const payload = JSON.parse(atob(base64));
+      if (payload?.exp && payload.exp * 1000 > Date.now() + 10_000) {
+        router.replace("/admin/applications");
+      } else {
+        localStorage.removeItem("token");
+      }
+    } catch {
+      // Ignore malformed token and allow manual sign in
+    }
+  }, [router]);
 
   const switchMode = (nextMode: AuthMode) => {
     setError("");
