@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { API_ENDPOINTS } from "@/lib/apiConfig";
 import { apiClient } from "@/lib/apiClient";
+import { usePwaInstall } from "@/components/PwaRegistrar";
 
 type AuthMode = "login" | "forgot-request" | "forgot-reset";
 
@@ -26,6 +27,7 @@ function EyeIcon({ visible }: { visible: boolean }) {
 
 export default function LoginPage() {
   const router = useRouter();
+  const { canInstall, triggerInstall } = usePwaInstall();
   const [mode, setMode] = useState<AuthMode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -537,6 +539,30 @@ export default function LoginPage() {
             </button>
           </div>
         </form>
+      )}
+      {canInstall && (
+        <div style={{ marginTop: "18px", paddingTop: "14px", borderTop: "1px solid var(--border-color)", textAlign: "center" }}>
+          <button
+            type="button"
+            onClick={triggerInstall}
+            style={{
+              background: "rgba(228, 82, 27, 0.12)",
+              border: "1px solid rgba(228, 82, 27, 0.3)",
+              color: "#FF7A30",
+              borderRadius: "999px",
+              padding: "8px 16px",
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <i className="fa-solid fa-download"></i>
+            Install Admin Portal App
+          </button>
+        </div>
       )}
     </div>
     </div>

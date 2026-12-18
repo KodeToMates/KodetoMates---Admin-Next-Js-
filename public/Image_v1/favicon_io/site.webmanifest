@@ -1,1 +1,25 @@
-{"name":"KodeToMates Identity Portal","short_name":"KodeToMates","icons":[{"src":"/Image_v1/favicon_io/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/Image_v1/favicon_io/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#E4521B","background_color":"#0C0B0A","display":"standalone"}
+{
+  "name": "KodeToMates Admin Portal",
+  "short_name": "KTM Admin",
+  "description": "Manage applications, CRM leads, blogs, and Identity Entitlements.",
+  "start_url": "/login",
+  "scope": "/",
+  "orientation": "portrait",
+  "display": "standalone",
+  "theme_color": "#E4521B",
+  "background_color": "#0C0B0A",
+  "icons": [
+    {
+      "src": "/Image_v1/favicon_io/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Image_v1/favicon_io/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

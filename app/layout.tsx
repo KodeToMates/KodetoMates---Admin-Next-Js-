@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/Theme/ThemeContext";
 import { ConfirmProvider } from "@/components/ConfirmModal";
 import { ToastProvider } from "@/components/Toast";
+import PwaRegistrar from "@/components/PwaRegistrar";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -18,9 +19,22 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0C0B0A",
+};
+
 export const metadata: Metadata = {
-  title: "Identity Admin Portal",
-  description: "Manage applications, CRM leads, and Identity Entitlements.",
+  title: "KodeToMates Admin Portal",
+  description: "Manage applications, CRM leads, blogs, and Identity Entitlements.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "KTM Admin",
+  },
   icons: {
     icon: [
       { url: '/Image_v1/favicon_io/favicon.ico?v=2' },
@@ -85,7 +99,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ConfirmProvider>
             <ToastProvider>
-              {children}
+              <PwaRegistrar>{children}</PwaRegistrar>
             </ToastProvider>
           </ConfirmProvider>
         </ThemeProvider>
